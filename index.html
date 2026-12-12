@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telegram bot ochib beraman</title>
+<meta name="claude:search" content="Страница «Скоро…» с анимированным аниме-видео на фоне, в тёмно-синих и белых тонах. Слева вверху меню из трёх линий с панелью поддержки (Telegram), справа вверху кнопка Telegram. Coming soon page, заглушка сайта.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f3f7ff;--mut:#b9c9ea;--acc:#8fc3ff;--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#050d22;color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2{font-family:Unbounded,Manrope,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#050d22}
+.bg canvas{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(28px) brightness(.55) saturate(1.3)}
+.bg video{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:100%;object-fit:contain;transform:translateX(-50%);box-shadow:0 0 80px rgba(80,150,255,.35),0 0 0 1px rgba(255,255,255,.08)}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(5,13,34,.15) 0%,rgba(5,13,34,.35) 60%,rgba(5,13,34,.75) 100%)}
+</style>
+<div class="bg" aria-hidden="true">
+  <canvas id="blur" width="48" height="85"></canvas>
+  <video id="v" src="bg.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+</div>
+
+<style>
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(16px,4vw,40px)}
+.burger{width:50px;height:50px;border-radius:16px;border:1px solid var(--line);background:rgba(8,20,52,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;place-content:center;gap:5px;transition:.25s}
+.burger span{display:block;width:22px;height:2px;border-radius:2px;background:#fff;transition:.3s}
+.burger:hover{background:rgba(143,195,255,.2);border-color:var(--acc)}
+.burger.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger.on span:nth-child(2){opacity:0}.burger.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.tg{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;background:linear-gradient(135deg,#ffffff,#d6e7ff);color:#0b1d48;font-weight:800;box-shadow:0 8px 30px rgba(143,195,255,.35);transition:.25s}
+.tg:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(143,195,255,.6)}
+.tg i{width:34px;height:34px;border-radius:50%;background:#229ED9;display:grid;place-items:center}
+.tg svg{width:18px;height:18px}
+@media(max-width:400px){.tg{font-size:14px}}
+</style>
+<header class="top">
+  <button class="burger" id="burger" aria-label="Qo‘llab-quvvatlash menyusi" aria-expanded="false"><span></span><span></span><span></span></button>
+  <a class="tg" href="https://t.me/hoxlamayman" target="_blank" rel="noopener">
+    <i><svg viewBox="0 0 24 24" fill="#fff"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.1 1.8 11.6c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg></i>
+    @hoxlamayman
+  </a>
+</header>
+
+<style>
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(3,8,22,.55);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:31;top:0;left:0;bottom:0;width:min(380px,90vw);padding:26px 22px;background:linear-gradient(180deg,rgba(15,38,89,.96),rgba(8,22,52,.98));border-right:1px solid var(--line);transform:translateX(-105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:16px;box-shadow:20px 0 60px rgba(0,0,0,.5)}
+.drawer.on{transform:none}
+.drawer header{display:flex;align-items:center;justify-content:space-between}
+.drawer h2{font-size:22px}
+.x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:22px}
+.drawer p{color:var(--mut);margin:0}
+.sup{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--line);transition:.25s}
+.sup:hover{background:rgba(143,195,255,.14);border-color:var(--acc);transform:translateX(4px)}
+.sup i{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#fff}
+.sup i svg{width:24px;height:24px}
+.sup small{display:block;color:var(--mut);font-size:13px}
+.sup strong{font-size:18px}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Qo‘llab-quvvatlash">
+  <header><h2>Qo‘llab-quvvatlash</h2><button class="x" id="close" aria-label="Yopish">×</button></header>
+  <p>Savolingiz bormi? Telegramga yozing — tez javob beraman.</p>
+  <a class="sup" href="https://t.me/hoxlamayman" target="_blank" rel="noopener">
+    <i style="background:#229ED9"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.1 1.8 11.6c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg></i>
+    <span><small>Telegram</small><strong>@hoxlamayman</strong></span>
+  </a>
+</aside>
+
+<style>
+.center{position:fixed;inset:0;z-index:2;overflow-y:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;padding:96px 20px 32px}
+.soon{position:relative;display:flex;flex-direction:column;align-items:center;animation:rise 1.2s cubic-bezier(.2,.8,.2,1) both}
+.soon h1{position:relative;display:inline-block}
+.dots{white-space:nowrap;position:absolute;left:100%;bottom:0;color:#cfe4ff;-webkit-text-fill-color:#cfe4ff}
+.sub{width:max-content;max-width:min(90vw,48vh);display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:18px}
+@keyframes rise{from{opacity:0;transform:translateY(30px);filter:blur(8px)}}
+.soon h1{font-size:min(12vw,8.5vh);font-weight:800;letter-spacing:-.02em;background:linear-gradient(180deg,#ffffff 30%,#9ccbff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 30px rgba(120,180,255,.55)) drop-shadow(0 10px 40px rgba(0,0,0,.6))}
+.dots span{display:inline-block;animation:dot 1.4s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,100%{opacity:.2;transform:translateY(0)}40%{opacity:1;transform:translateY(-.08em)}}
+.line{width:min(320px,60vw);height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:.8;animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{opacity:.3;width:min(200px,40vw)}}
+.soon p{margin:0;font-size:clamp(15px,2.1vh,20px);color:#e2ecff;max-width:34ch;text-shadow:0 2px 20px rgba(0,0,0,.7)}
+.proj{margin-top:clamp(18px,3vh,30px);width:min(90vw,max(300px,44vh),420px)}
+.proj h2{display:flex;align-items:center;gap:12px;font-size:clamp(17px,2.4vh,22px);margin-bottom:14px;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.proj h2::before,.proj h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7))}
+.proj h2::after{transform:scaleX(-1)}
+.pj{margin-bottom:9px;border-radius:18px;background:rgba(8,20,52,.5);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden;transition:border-color .3s,background .3s,box-shadow .3s;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.pj:hover,.pj.on{border-color:rgba(143,195,255,.7);background:rgba(20,48,110,.6);box-shadow:0 10px 40px rgba(60,130,255,.3)}
+.pj>button{width:100%;display:flex;align-items:center;gap:12px;padding:9px 14px 9px 9px;background:none;border:0;min-height:50px;font-weight:800;font-size:16px;text-align:left}
+.pj .n{flex:none;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#fff,#cfe2ff);color:#0b1d48;font-family:Unbounded,sans-serif;font-size:14px}
+.pj .t{flex:1}
+.pj .ch{width:10px;height:10px;border-right:2px solid #cfe4ff;border-bottom:2px solid #cfe4ff;transform:rotate(45deg) translate(-2px,-2px);transition:transform .3s}
+.pj.on .ch{transform:rotate(-135deg)}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.pj.on .more{grid-template-rows:1fr}
+.more>div{overflow:hidden}
+.bot{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 9px 9px;padding:9px 14px;border-radius:13px;background:linear-gradient(135deg,#ffffff,#d6e7ff);color:#0b1d48;font-weight:800;font-size:15px;transition:.25s;overflow-wrap:anywhere}
+.bot:hover{box-shadow:0 8px 30px rgba(143,195,255,.6);transform:translateY(-1px)}
+.bot i{flex:none;width:28px;height:28px;border-radius:50%;background:#229ED9;display:grid;place-items:center}
+.bot svg{width:15px;height:15px}
+</style>
+<main class="center">
+  <div class="soon">
+    <h1>Скоро<span class="dots"><span>.</span><span>.</span><span>.</span></span></h1>
+    <div class="sub"><div class="line"></div>
+    <p>Здесь появится что-то особенное. Совсем скоро.</p></div>
+    <section class="proj" aria-labelledby="pt">
+      <h2 id="pt">Мои проекты</h2>
+      <div id="list"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const burger=$('#burger'),drawer=$('#drawer'),scrim=$('#scrim');
+const setD=o=>{drawer.classList.toggle('on',o);scrim.classList.toggle('on',o);burger.classList.toggle('on',o);burger.setAttribute('aria-expanded',o)};
+burger.onclick=()=>setD(!drawer.classList.contains('on'));
+$('#close').onclick=()=>setD(false);scrim.onclick=()=>setD(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')setD(false)});
+const tgi='<svg viewBox="0 0 24 24" fill="#fff"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.1 1.8 11.6c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>';
+const bots=[['Mock Test Bot','rash_model_test_bot'],['Constructor Bot','fxconsbot'],['Kino Bot','hero_kinolar_bot'],['Referal Bot','jerusmenusbot'],['Game Bot','forepictestbot']];
+const list=$('#list');
+list.innerHTML=bots.map(([t,u],i)=>`<div class="pj" style="animation-delay:${.5+i*.08}s"><button aria-expanded="false" aria-controls="b${i}"><span class="n">${i+1}</span><span class="t">${t}</span><span class="ch"></span></button><div class="more" id="b${i}"><div><a class="bot" href="https://t.me/${u}" target="_blank" rel="noopener" tabindex="-1"><i>${tgi}</i>@${u}</a></div></div></div>`).join('');
+list.querySelectorAll('.pj>button').forEach(b=>b.onclick=()=>{const pj=b.parentElement,on=!pj.classList.contains('on');
+  list.querySelectorAll('.pj.on').forEach(o=>{o.classList.remove('on');o.querySelector('button').setAttribute('aria-expanded','false');o.querySelector('.bot').tabIndex=-1});
+  if(on){pj.classList.add('on');b.setAttribute('aria-expanded','true');pj.querySelector('.bot').tabIndex=0}});
+const v=$('#v');v.muted=true;
+const cv=$('#blur'),cx=cv.getContext('2d');
+const draw=()=>{if(v.readyState>=2)cx.drawImage(v,0,0,cv.width,cv.height);requestAnimationFrame(draw)};draw();
+const play=()=>{const p=v.play();if(p)p.catch(()=>{})};
+play();addEventListener('pointerdown',play,{once:true});
+}
+</script>
+</body>
+</html>
